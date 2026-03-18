@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salud Real - Registro de Médicos Especialistas</title>
+    <style>
+        /* Variables de colores basados en el logo de Salud Real */
+        :root {
+            --primary-blue: #16569B; 
+            --secondary-grey: #B8B8B8; 
+            --light-bg: #F4F8FB; 
+            --white: #FFFFFF;
+            --dark-text: #2C3E50;
+            --text-muted: #555555;
+            --accent-color: #0d3866; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Sección Principal (Hero) */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            min-height: 60vh;
+            background: linear-gradient(135deg, #eef3f7 0%, #ffffff 100%);
+        }
+
+        .hero-text {
+            max-width: 800px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2em;
+            color: var(--primary-blue);
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            font-size: 1.3em;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 20px 40px;
+            border-radius: 50px; 
+            font-size: 1.3em;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(22, 86, 155, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-hero:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 25px rgba(22, 86, 155, 0.4);
+            color: var(--white);
+        }
+
+        /* Secciones de Contenido */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .bg-white {
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-blue);
+            font-size: 2.2em;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        /* Grid de Tarjetas */
+        .grid-cards {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .grid-2 {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 250px;
+            padding: 40px 30px;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: var(--white);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .card-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+        }
+
+        .card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            text-align: center;
+        }
+
+        .card p, .card ul {
+            color: var(--text-muted);
+            font-size: 1.05em;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+
+        .card li {
+            margin-bottom: 10px;
+        }
+
+        /* Tarjetas Destacadas (Azul claro) */
+        .card-highlight {
+            background-color: #f0f4f8;
+            border-color: #d1e0ec;
+        }
+
+        /* Pasos */
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 220px;
+            max-width: 300px;
+        }
+
+        .step-number {
+            background-color: var(--secondary-grey);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 20px auto;
+        }
+
+        .step h4 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #eef3f7;
+            padding: 50px 0 20px 0;
+            text-align: center;
+            border-top: 1px solid var(--secondary-grey);
+        }
+
+        .footer-logo img {
+            height: 50px;
+            margin-bottom: 20px;
+            filter: grayscale(100%);
+            opacity: 0.6;
+        }
+
+        .footer-links a {
+            color: var(--dark-text);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.2em; }
+            .nav-links { display: none; }
+            .btn-hero { font-size: 1.1em; padding: 15px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="logo.jpeg" alt="Salud Real Logo">
+            </div>
+            <nav class="nav-links">
+                <a href="#ecosistema">El Ecosistema</a>
+                <a href="#beneficios">Beneficios Médico</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-text">
+            <h1>Sé Parte de la Solución.<br>Potencia Tu Práctica Privada.</h1>
+            <p>El sistema de salud público enfrenta tiempos de espera insostenibles. Únete a la Red de <strong>Salud Real</strong>, el modelo de membresía premium asequible que conecta a millones de familias (incluyendo a sus mascotas) con especialistas como tú, eliminando las barreras de costo y espera.</p>
+            
+            <a href="https://saludreal.web.app/" class="btn-hero">¡Regístrate como Especialista Aquí!</a>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white" id="beneficios">
+        <div class="container">
+            <h2 class="section-title">Propuesta de Valor para Nuestros Especialistas</h2>
+            <div class="grid-cards">
+                <div class="card">
+                    <span class="card-icon">👩‍⚕️</span>
+                    <h4>Atracción de Pacientes</h4>
+                    <p>Obtén visibilidad ante un mercado de más de 1.2 millones de hogares. Los pacientes podrán encontrarte fácilmente mediante geolocalización y filtros avanzados de especialidad.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🐾</span>
+                    <h4>Atención Veterinaria</h4>
+                    <p>La salud de las mascotas es prioridad. Si eres veterinario, nuestra plataforma también te conecta con usuarios que buscan atención de calidad para sus animales de compañía.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">📈</span>
+                    <h4>Aumento de Procedimientos</h4>
+                    <p>Incrementa el número de cirugías y tratamientos gracias a nuestro Módulo de Financiamiento, el cual permite a los pacientes acceder a créditos para financiar sus procedimientos directamente desde la app.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">✈️</span>
+                    <h4>Turismo de Salud</h4>
+                    <p>Accede a pacientes internacionales. Nuestro módulo de turismo médico capta usuarios del extranjero, apoyado por Avatares de IA para facilitar la comunicación multilingüe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="ecosistema">
+        <div class="container">
+            <h2 class="section-title">Tu Consultorio en un Ecosistema Digital</h2>
+            <div class="grid-2">
+                <div class="card card-highlight">
+                    <h4>📊 CRM Integrado para Médicos</h4>
+                    <p>Un panel de control centralizado que actúa como tu agenda personal.</p>
+                    <ul>
+                        <li>Visualiza y gestiona tus próximas citas y solicitudes.</li>
+                        <li>Configura tus horarios disponibles y bloquea espacios no laborales, sincronizado en tiempo real con la app del paciente.</li>
+                        <li>Genera y envía enlaces seguros para videoconsultas de telemedicina.</li>
+                        <li>Accede a estadísticas de tu práctica médica.</li>
+                    </ul>
+                </div>
+                <div class="card card-highlight">
+                    <h4>📱 App "Mi Salud Real" para Pacientes</h4>
+                    <p>Nosotros nos encargamos de la experiencia del paciente para fidelizarlo con tu consulta.</p>
+                    <ul>
+                        <li><strong>Historial unificado:</strong> Los pacientes gestionan su historial, el de sus familiares y el de sus mascotas en un solo lugar.</li>
+                        <li><strong>Autogestión:</strong> Notificaciones automáticas, confirmaciones y recordatorios vía SMS o WhatsApp para reducir el ausentismo.</li>
+                        <li><strong>Reputación:</strong> Sistema de calificación para destacar tu excelente servicio y generar confianza en la red.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <h2 class="section-title">Únete en 3 simples pasos</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>CREA TU CUENTA</h4>
+                    <p>Haz clic en el botón de registro y crea tu perfil en nuestro panel administrativo.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>CONFIGURA TU CRM</h4>
+                    <p>Establece tus horarios, especialidades y completa tus credenciales para la validación.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>RECIBE PACIENTES</h4>
+                    <p>Tu perfil aparecerá en la App. Comienza a gestionar citas, créditos y telemedicina.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <img src="logo.jpeg" alt="Salud Real Logo">
+            </div>
+            <div class="footer-links">
+                <a href="#">Términos y Condiciones</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Contacto Soporte</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9em; color: var(--text-muted);">
+                &copy; 2026 Salud Real. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
